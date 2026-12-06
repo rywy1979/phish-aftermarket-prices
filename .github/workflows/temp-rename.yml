@@ -1,0 +1,18 @@
+name: temp rename
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git config user.name "rywy1979"
+          git config user.email "rywy1979@users.noreply.github.com"
+          git rm -q index.html
+          git mv aftermarket-tickets.html index.html
+          git commit -m "Rename aftermarket-tickets.html to index.html (Dec 5 6:30 PM aftermarket prices)"
+          git push
