@@ -1,0 +1,19 @@
+name: Rename to index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename tracker file to index.html
+        run: mv aftermarket-tickets.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name "rywy1979"
+          git config user.email "rywy1979@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename aftermarket-tickets.html to index.html (Dec 7, 6:30 AM snapshot)"
+          git push
